@@ -160,7 +160,21 @@ En este taller debes aplicar los conceptos anteriores en `js/app.js`. No basta c
 ## 6. Preguntas de analisis para la clase
 
 1. Por que un error logico puede ser mas dificil de detectar que un error de sintaxis?
+
+Respuesta: Porque un error logico no siempre detiene el programa ni muestra un mensaje en consola. El codigo puede ejecutarse, pero producir resultados incorrectos, como clasificar mal una cantidad o impedir un registro valido.
+
 2. Que ventajas tiene usar la consola del navegador durante la depuracion?
+
+Respuesta: La consola permite ver errores, advertencias y mensajes de prueba. Tambien ayuda a ubicar el archivo y la linea aproximada donde ocurre el problema, lo que facilita corregir de forma ordenada.
+
 3. Por que es importante convertir los datos del formulario antes de calcular?
+
+Respuesta: Porque los valores de los formularios llegan como texto. Si no se convierten a numero, JavaScript puede concatenar valores en vez de sumarlos, y el total o el promedio quedan incorrectos.
+
 4. Que sucede cuando un ciclo recorre una posicion que no existe?
+
+Respuesta: El programa intenta leer un dato indefinido. Esto puede causar errores al acceder a propiedades, por ejemplo `item.responsable`, o puede mostrar informacion vacia e incoherente en la tabla.
+
 5. Como se evidencia que una correccion realmente funciono?
+
+Respuesta: Se evidencia ejecutando el caso de prueba relacionado, revisando que no aparezcan errores en consola, comprobando el resultado en pantalla y confirmando que las pruebas de `tests.html` aparezcan aprobadas.

@@ -1,61 +1,65 @@
-# Semana 11 - Taller practico evaluativo: errores frecuentes en JavaScript, depuracion sistematica y control de flujos
+# Semana 11 - Taller practico JavaScript
 
-## 1. Datos generales
+## Datos del estudiante
 
-**Asignatura:** Ejecutar el codigo de programacion del software  
-**Unidad:** Unidad 2 - Validacion, correccion y presentacion de proyectos de software  
-**Semana:** 11  
-**Actividad:** Taller practico: codificar, ejecutar, probar y ajustar  
-**Tema:** Errores frecuentes en JavaScript; depuracion sistematica; control de flujos  
-**Tipo de actividad:** Tarea / Assignment  
-**Entrega:** Moodle  
-**Herramientas:** Visual Studio Code, navegador web y consola del navegador
+- Estudiante: Doralb Franco
+- Grupo: No especificado
+- Fecha: 24/05/2026
+- Modalidad: Individual
 
----
+## Nombre del proyecto
 
-## 2. Proposito de la actividad
+Control de produccion semanal
 
-En esta actividad trabajaras sobre un sistema web pequeno llamado **Control de produccion semanal**. El sistema ya tiene una estructura HTML, estilos CSS y un archivo JavaScript con errores intencionales. Tu reto consiste en abrir el proyecto en Visual Studio Code, ejecutar la aplicacion, identificar fallos, depurar el codigo, aplicar correcciones y demostrar con evidencias que el sistema funciona.
+## Descripcion
 
-La actividad evalua tu capacidad para:
+Este proyecto corresponde al taller practico de la semana 11 sobre errores frecuentes en JavaScript, depuracion sistematica y control de flujos.
 
-1. Reconocer errores frecuentes en JavaScript.
-2. Leer mensajes de error en la consola del navegador.
-3. Usar una metodologia ordenada de depuracion.
-4. Aplicar estructuras de control de flujo: `if`, `else`, `switch`, `for`.
-5. Validar datos provenientes de formularios.
-6. Probar el sistema antes y despues de corregirlo.
-7. Documentar los errores encontrados y las soluciones aplicadas.
-8. Entregar una carpeta de proyecto organizada con evidencias tecnicas.
+La aplicacion permite registrar la produccion semanal de productos como leche, maiz, cafe y huevos. El usuario puede ingresar el responsable, el producto, la cantidad y el dia de produccion. Despues, el sistema valida la informacion, clasifica la cantidad como Baja, Media o Alta, muestra los registros en una tabla y calcula un resumen general.
 
----
+## Objetivo del taller
 
-## 3. Contexto del caso
+Corregir errores intencionales en el archivo `js/app.js`, probar el funcionamiento del sistema y documentar el proceso de depuracion.
 
-Una comunidad educativa rural desea llevar un registro semanal de productos como leche, maiz, cafe y huevos. El sistema debe permitir registrar el responsable, el producto, la cantidad y el dia de produccion. Tambien debe clasificar la cantidad registrada como baja, media o alta, segun el producto.
+## Funcionalidades corregidas
 
-Sin embargo, el sistema presenta errores. Algunos impiden registrar datos, otros alteran la logica de clasificacion y otros producen resultados incorrectos en la tabla o en el resumen.
+- Validacion del responsable con minimo 3 caracteres.
+- Validacion de producto obligatorio.
+- Validacion de cantidad numerica mayor que cero.
+- Validacion de dia obligatorio.
+- Clasificacion de cantidad segun el producto.
+- Registro correcto de datos en la tabla.
+- Calculo de total de registros, total de cantidad y promedio.
+- Carga de datos de ejemplo solo al hacer clic en el boton.
+- Limpieza correcta de registros y resumen.
+- Ejecucion correcta de pruebas en `tests.html`.
 
-Tu funcion sera actuar como desarrollador o tester junior: revisar, ejecutar, depurar, corregir y entregar evidencias.
+## Errores encontrados y corregidos
 
----
+| No. | Error | Tipo | Correccion |
+|---:|---|---|---|
+| 1 | Uso de asignacion `=` en lugar de comparacion para validar producto | Logico | Se cambio a comparacion estricta `===` |
+| 2 | Variable `errors` inexistente | Referencia | Se corrigio por `errores` |
+| 3 | Cantidad recibida como texto | Tipo | Se convirtio con `Number(...)` |
+| 4 | Asignacion dentro de la condicion de clasificacion | Logico | Se corrigio la condicion para no alterar la cantidad |
+| 5 | Condicion `errores.length >= 0` siempre verdadera | Flujo | Se cambio a `errores.length > 0` |
+| 6 | Ciclo recorria una posicion inexistente | Logico | Se cambio `<=` por `<` |
+| 7 | Total de cantidad iniciaba como texto | Tipo | Se inicio en `0` y se sumaron numeros |
+| 8 | Funcion `renderTable()` no existia | Referencia | Se corrigio por `renderTabla()` |
+| 9 | Funcion de ejemplo se ejecutaba al cargar la pagina | Evento | Se paso la funcion como referencia al evento |
 
-## 4. Estructura del proyecto
+## Estructura del proyecto
 
 ```txt
-semana11_taller_practico_js/
-|
+semana11_taller_practico_js_estudiante/
 |-- README.md
 |-- index.html
 |-- tests.html
-|
 |-- css/
 |   |-- styles.css
-|
 |-- js/
 |   |-- app.js
 |   |-- tests.js
-|
 |-- docs/
 |   |-- 01_leccion_taller.md
 |   |-- 02_guia_vs_code.md
@@ -65,188 +69,70 @@ semana11_taller_practico_js/
 |   |-- 06_rubrica.md
 |   |-- 07_checklist_entrega.md
 |   |-- 08_enunciado_moodle.md
-|
+|   |-- 09_respuestas_taller.md
+|   |-- 10_revision_punto_por_punto.md
 |-- evidencias/
 |   |-- README.md
 |   |-- plantilla_evidencias.md
-|
+|   |-- lista_capturas.txt
 |-- entrega/
 |   |-- instrucciones_entrega.txt
-|
-|-- .vscode/
-|   |-- extensions.json
-|   |-- settings.json
 ```
 
----
+## Como ejecutar el proyecto
 
-## 5. Archivos principales
+1. Abrir la carpeta del proyecto en Visual Studio Code.
+2. Abrir el archivo `index.html` en el navegador.
+3. Probar el formulario con datos validos e invalidos.
+4. Abrir `tests.html` para revisar las pruebas.
+5. Abrir la consola del navegador con `F12` para confirmar que no existan errores criticos.
 
-### `index.html`
+## Datos de prueba sugeridos
 
-Es la pagina principal del sistema. Contiene el formulario, la tabla y el resumen de produccion.
+| Caso | Datos |
+|---|---|
+| Registro valido | Ana Perez, leche, 25, lunes |
+| Responsable invalido | Al, leche, 25, lunes |
+| Producto vacio | Ana Perez, sin producto, 25, lunes |
+| Cantidad invalida | Ana Perez, leche, 0, lunes |
+| Dia vacio | Ana Perez, leche, 25, sin dia |
 
-### `css/styles.css`
+## Resultado esperado
 
-Contiene el diseno visual. No es el centro de la evaluacion, pero puedes revisarlo si necesitas mejorar la presentacion.
+El sistema debe permitir registrar producciones validas, rechazar datos incorrectos, clasificar la cantidad registrada, actualizar la tabla, calcular el resumen y superar las pruebas de `tests.html`.
 
-### `js/app.js`
+## Documentacion incluida
 
-Es el archivo principal de JavaScript. Aqui estan los errores que debes identificar y corregir.
+- `docs/03_matriz_pruebas.md`: matriz de pruebas diligenciada.
+- `docs/04_bitacora_depuracion.md`: errores encontrados y soluciones aplicadas.
+- `docs/07_checklist_entrega.md`: checklist de verificacion.
+- `docs/09_respuestas_taller.md`: respuestas del taller y conclusiones.
+- `docs/10_revision_punto_por_punto.md`: revision final carpeta por carpeta.
+- `evidencias/plantilla_evidencias.md`: guia de capturas requeridas.
 
-### `tests.html`
+## Evidencias
 
-Pagina para ejecutar pruebas de apoyo. Abrela en el navegador y revisa la consola. Las pruebas ayudan a verificar si las funciones principales se comportan correctamente.
+La carpeta `evidencias/` contiene la plantilla y la lista de capturas. Actualmente estan incluidas 5 capturas reales y falta 1 captura para completar todas las evidencias visuales.
 
-### `js/tests.js`
-
-Contiene pruebas basicas. No debes modificar este archivo, salvo que el docente lo indique.
-
----
-
-## 6. Instrucciones rapidas
-
-1. Descarga el ZIP de la actividad.
-2. Descomprime la carpeta.
-3. Abre la carpeta completa en Visual Studio Code.
-4. Lee este `README.md`.
-5. Abre `index.html` en el navegador.
-6. Abre la consola del navegador.
-7. Prueba el formulario.
-8. Identifica errores.
-9. Corrige solamente el archivo `js/app.js`, salvo que encuentres una razon tecnica justificada para tocar otro archivo.
-10. Abre `tests.html` y ejecuta las pruebas.
-11. Completa la bitacora de depuracion.
-12. Guarda capturas de la consola y del sistema funcionando.
-13. Comprime la carpeta del proyecto corregida.
-14. Entrega el ZIP en Moodle.
-
----
-
-## 7. Flujo de trabajo sugerido
-
-### Paso 1: Ejecutar sin corregir
-
-Antes de cambiar codigo, ejecuta el sistema y observa que falla. No empieces corrigiendo al azar.
-
-Preguntas guia:
-
-- La pagina carga correctamente?
-- El formulario permite registrar datos?
-- Aparecen errores en consola?
-- Los botones responden?
-- La tabla muestra datos coherentes?
-- El resumen suma correctamente?
-- La pagina de pruebas muestra PASS o FAIL?
-
-### Paso 2: Abrir la consola
-
-En el navegador usa:
+Nombres sugeridos:
 
 ```txt
-F12 > Consola
+captura_01_vscode.png
+captura_02_error_consola.png
+captura_03_codigo_corregido.png
+captura_04_sistema_funcionando.png
+captura_05_tests_aprobados.png
+captura_06_consola_pass.png
 ```
 
-O tambien:
+## Archivo de entrega
+
+El ZIP final para entregar es:
 
 ```txt
-Clic derecho > Inspeccionar > Consola
+Semana11_TallerPractico_FrancoDoralb.zip
 ```
 
-Lee los mensajes de error. Copia o captura los mas importantes.
+## Conclusion
 
-### Paso 3: Corregir una cosa a la vez
-
-No cambies todo el archivo al mismo tiempo. Corrige un error, guarda, ejecuta y prueba.
-
-### Paso 4: Ejecutar pruebas
-
-Abre `tests.html`. El objetivo es que las pruebas principales terminen en estado aprobado.
-
-### Paso 5: Documentar
-
-Completa:
-
-- `docs/04_bitacora_depuracion.md`
-- `docs/03_matriz_pruebas.md`
-- `evidencias/plantilla_evidencias.md`
-
----
-
-## 8. Reglas de la actividad
-
-1. El trabajo debe hacerse desde Visual Studio Code.
-2. Debes conservar la estructura de carpetas.
-3. No debes borrar los archivos de documentacion.
-4. Debes entregar el proyecto corregido en ZIP.
-5. Debes incluir evidencias de pruebas.
-6. Si trabajas en pareja, ambos nombres deben aparecer en la bitacora.
-7. Las capturas deben mostrar el navegador, la consola o VS Code de forma legible.
-8. El sistema debe funcionar sin instalar paquetes externos.
-
----
-
-## 9. Resultado esperado
-
-Al finalizar, el sistema debe permitir:
-
-1. Registrar un responsable con minimo 3 caracteres.
-2. Seleccionar un producto valido.
-3. Ingresar una cantidad numerica mayor que cero.
-4. Seleccionar un dia de la semana.
-5. Mostrar un mensaje de error si hay datos invalidos.
-6. Agregar registros validos a la tabla.
-7. Clasificar la produccion como baja, media o alta.
-8. Calcular total de registros, total de cantidad y promedio.
-9. Cargar datos de ejemplo al hacer clic en el boton correspondiente.
-10. Limpiar registros al hacer clic en el boton correspondiente.
-11. Superar las pruebas de `tests.html`.
-
----
-
-## 10. Entrega en Moodle
-
-Debes subir un archivo ZIP con nombre:
-
-```txt
-Semana11_TallerPractico_ApellidoNombre.zip
-```
-
-Si es en pareja:
-
-```txt
-Semana11_TallerPractico_Apellido1_Apellido2.zip
-```
-
-El ZIP debe contener:
-
-1. Proyecto corregido.
-2. `js/app.js` ajustado.
-3. Bitacora de depuracion completa.
-4. Matriz de pruebas completa.
-5. Evidencias de consola y pruebas.
-6. Capturas del sistema funcionando.
-
----
-
-## 11. Criterios de evaluacion resumidos
-
-| Criterio | Valor |
-|---|---:|
-| Identificacion de errores frecuentes en JavaScript | 20% |
-| Correccion tecnica del codigo | 25% |
-| Uso de depuracion sistematica y consola | 20% |
-| Pruebas y evidencias | 20% |
-| Organizacion del repositorio y documentacion | 15% |
-
-Consulta la rubrica completa en:
-
-```txt
-docs/06_rubrica.md
-```
-
----
-
-## 12. Recomendacion final
-
-Depurar no es adivinar. Depurar es observar, formular una hipotesis, probar, corregir y documentar. Cada error encontrado es una oportunidad para comprender mejor como funciona JavaScript y como se construye software confiable.
+El taller permitio aplicar depuracion sistematica, revisar errores comunes en JavaScript, corregir problemas de logica, referencia, tipos de datos, ciclos y eventos, y comprobar el funcionamiento mediante pruebas.

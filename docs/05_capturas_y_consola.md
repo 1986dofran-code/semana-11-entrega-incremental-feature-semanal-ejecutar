@@ -26,4 +26,5 @@ captura_02_error_consola.png
 captura_03_codigo_corregido.png
 captura_04_sistema_funcionando.png
 captura_05_tests_aprobados.png
+captura_06_consola_pass.png
 ```
